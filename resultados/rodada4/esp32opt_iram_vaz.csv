@@ -1,0 +1,9 @@
+impl,memoria_codigo,cpu_mhz_config,teste,op,msg_bytes,ad_bytes,n_fixo,n_aleat,media_fixo,media_aleat,dp_fixo,dp_aleat,min_fixo,max_fixo,min_aleat,max_aleat,t,delta_min_ciclos,resultado
+esp32,iram,240,chave,enc,16,16,49980,50020,8154.537,8155.321,119.814,122.001,8131,8890,8131,8890,-1.024,3.4412,sem_evidencia
+esp32,iram,240,nonce,enc,16,16,50254,49746,8154.981,8154.973,121.096,121.168,8131,8890,8131,8890,0.011,3.4475,sem_evidencia
+esp32,iram,240,dados_assoc,enc,16,16,50020,49980,8155.138,8154.918,121.559,120.923,8131,8889,8131,8889,0.287,3.4506,sem_evidencia
+esp32,iram,240,texto,enc,16,16,49748,50252,8155.057,8154.903,121.557,120.686,8131,8887,8131,8890,0.201,3.4473,sem_evidencia
+esp32,iram,240,chave_dec,dec,16,16,49781,50219,8296.211,8296.110,121.367,121.325,8272,9031,8272,9030,0.132,3.4536,sem_evidencia
+����������������������������������������������������������������,50251,49749,8296.677,8295.691,122.687,120.483,8272,9030,8272,9029,1.282,3.4604,sem_evidencia
+esp32,iram,240,posicao_tag,dec,16,16,50155,49845,8296.490,8295.998,121.183,120.341,8272,9030,8272,9029,0.644,3.4370,sem_evidencia
+esp32,iram,240,controle_positivo,compara,16,16,50043,49957,3.000,3.000,0.000,0.000,3,3,3,3,0.000,0.0000,sem_evidencia

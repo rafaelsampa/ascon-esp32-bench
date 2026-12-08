@@ -1,0 +1,17 @@
+impl,memoria_codigo,cpu_mhz_config,teste,op,msg_bytes,ad_bytes,n_fixo,n_aleat,media_fixo,media_aleat,dp_fixo,dp_aleat,min_fixo,max_fixo,min_aleat,max_aleat,t,delta_min_ciclos,resultado
+ref,flash,240,chave,enc,16,16,49980,50020,33074.282,38784.306,114.061,137.281,33072,38775,38781,44484,-7153.919,3.5918,vazamento_detectado
+ref,flash,240,nonce,enc,16,16,50254,49746,33080.724,38789.923,124.602,130.980,33078,38781,38787,47346,-7060.731,3.6386,vazamento_detectado
+ref,flash,240,dados_assoc,enc,16,16,50020,49980,33080.850,40697.796,127.467,128.161,33078,38781,40695,49254,-9422.579,3.6377,vazamento_detectado
+ref,flash,240,texto,enc,16,16,49748,50252,33080.866,44534.667,127.815,125.259,33078,38781,44532,53091,-14310.425,3.6017,vazamento_detectado
+E (234117) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (234117) task_wdt:  - IDLE1 (CPU 1)
+E (234117) task_wdt: Tasks currently running:
+E (234117) task_wdt: CPU 0: IDLE0
+E (234117) task_wdt: CPU 1: ascon_bench
+E (234117) task_wdt: Print CPU 1 backtrace
+
+
+Backtrace: 0x4008166A:0x3FFB1770 0x40082B65:0x3FFB1790 0x400E10EB:0x3FFB9D90 0x400D24A7:0x3FFB9DE0 0x400D69A1:0x3FFB9EA0 0x400D773C:0x3FFB9F70
+
+ref,flash,240,chave_dec,dec,16,16,49781,50219,124621.373,125569.456,62.497,63.798,124620,127467,125568,128415,-2373.846,1.7972,vazamento_detectado
+ref,flash,240,cifrado,dec,16,16,50251,49749,123664.662,124612.145,68.505,57.073,123663,126510,124611,127458,-2377.169,1.7936,vazamento_detectado

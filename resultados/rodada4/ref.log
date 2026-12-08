@@ -1,0 +1,188 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x4008063c
+I (27) boot: ESP-IDF 6.1.0 2nd stage bootloader
+I (27) boot: compile time Nov 12 2026 19:55:52
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 4MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (69) boot:  2 factory          factory app      00 00 00010000 00100000
+I (75) boot: End of partition table
+I (79) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=21de4h (138724) map
+I (136) esp_image: segment 1: paddr=00031e0c vaddr=3ffb0000 size=029f8h ( 10744) load
+I (140) esp_image: segment 2: paddr=0003480c vaddr=40080000 size=0a060h ( 41056) load
+I (157) esp_image: segment 3: paddr=0003e874 vaddr=50000000 size=00028h (    40) load
+I (157) esp_image: segment 4: paddr=0003e8a4 vaddr=00000000 size=01774h (  6004)
+I (163) esp_image: segment 5: paddr=00040020 vaddr=400d0020 size=1606ch ( 90220) map
+I (206) boot: Loaded app from partition at offset 0x10000
+I (206) boot: Disabling RNG early entropy source...
+I (216) cpu_start: Multicore app
+I (224) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (225) cpu_start: Pro cpu start user code
+I (225) cpu_start: cpu freq: 240000000 Hz
+I (226) app_init: Application information:
+I (230) app_init: Project name:     ascon-esp32-bench
+I (235) app_init: App version:      1
+I (238) app_init: Compile time:     Nov 12 2026 19:54:15
+I (243) app_init: ELF file SHA256:  812b684de...
+I (248) app_init: ESP-IDF:          6.1.0
+I (251) efuse_init: Min chip rev:     v0.0
+I (255) efuse_init: Max chip rev:     v3.99
+I (259) efuse_init: Chip rev:         v3.1
+I (263) heap_init: Initializing. RAM available for dynamic allocation:
+I (270) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (275) heap_init: At 3FFB50E0 len 0002AF20 (171 KiB): DRAM
+I (280) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (285) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (291) heap_init: At 4008A060 len 00015FA0 (87 KiB): IRAM
+I (297) spi_flash: detected chip: generic
+I (300) spi_flash: flash io: dio
+I (304) main_task: Started on CPU0
+I (306) main_task: Calling app_main()
+I (309) main_task: Returned from app_main()
+
+================ ASCON-AEAD128 ESP32 benchmark ================
+impl=ref  NIST SP 800-232
+
+-- self-test no chip (KAT oficial completo) --
+  enc: 1089/1089 OK | dec: 1089/1089 OK | tag adulterada rejeitada: 1089/1089
+self-test: 1089 vetores OK
+
+-- ambiente --
+impl=ref memoria_codigo=flash
+esp-idf=6.1.0
+chip_model=1 revision=v3.1 cores=2
+bench_core=1 (rodando em 1)
+otimizacao=-O2
+flash_modo=dio flash_freq=40m
+reps=1000 warmup=10 ad=16 bytes
+overhead_leitura_ciclos=2 ciclos (descontado)
+trigger_gpio=4
+layout_pad=0 enc_addr=0x400d10f4 dec_addr=0x400d38d0 enc_mod16k=4340 dec_mod16k=14544
+evict_addr=0x3f406758 falta_cache_ciclos_aprox=968 (por linha de 32 bytes)
+stack_ascon_bytes=352 (enc+dec de 1024 bytes, descontada a task vazia)
+
+>>>CSV
+impl,memoria_codigo,cpu_mhz_config,cpu_mhz_medido,op,msg_bytes,ad_bytes,n,min_cycles,median_cycles,mean_cycles,std_cycles,ci95_cycles,max_cycles,us_per_op,cycles_per_byte,MB_per_s
+ref,flash,240,240.0,enc,0,16,1000,8089,8089,8091.9,67.0,4.2,9986,33.704,0.000,0.000
+ref,flash,240,240.0,enc,16,16,1000,21664,21673,21673.0,0.3,0.0,21674,90.267,1354.000,0.177
+ref,flash,240,240.0,enc,64,16,1000,28036,28045,28045.0,0.5,0.0,28048,116.817,438.062,0.548
+ref,flash,240,240.0,enc,128,16,1000,36532,36541,36541.0,0.5,0.0,36544,152.217,285.406,0.841
+ref,flash,240,240.0,enc,256,16,1000,53524,53533,53533.0,0.6,0.0,53536,223.017,209.078,1.148
+ref,flash,240,240.0,enc,512,16,1000,87508,87517,87517.1,0.7,0.0,87520,364.617,170.914,1.404
+ref,flash,240,240.0,enc,1024,16,1000,155479,155485,155485.2,1.0,0.1,155491,647.830,151.835,1.581
+ref,flash,240,240.0,dec,0,16,1000,8085,8085,8086.9,59.9,3.7,9980,33.688,0.000,0.000
+ref,flash,240,240.0,dec,16,16,1000,10135,10135,10136.9,60.0,3.7,12032,42.229,633.438,0.379
+ref,flash,240,240.0,dec,64,16,1000,16152,16152,16153.9,59.9,3.7,18047,67.300,252.375,0.951
+ref,flash,240,240.0,dec,128,16,1000,24176,24176,24178.0,60.0,3.7,26072,100.733,188.875,1.271
+ref,flash,240,240.0,dec,256,16,1000,40224,40224,40226.0,59.9,3.7,42119,167.600,157.125,1.527
+ref,flash,240,240.0,dec,512,16,1000,72320,72320,72322.1,60.0,3.7,74216,301.334,141.250,1.699
+ref,flash,240,240.0,dec,1024,16,1000,136512,136512,136514.3,59.9,3.7,138407,568.800,133.312,1.800
+<<<CSV
+
+>>>FRIO
+impl,memoria_codigo,cpu_mhz_config,cpu_mhz_medido,op,msg_bytes,ad_bytes,n,min_cycles,median_cycles,mean_cycles,std_cycles,ci95_cycles,max_cycles,us_per_op,cycles_per_byte,MB_per_s
+ref,flash,240,240.0,nada,0,0,200,3873,3873,3873.0,0.0,0.0,3873,16.138,0.000,0.000
+ref,flash,240,240.0,enc,0,16,200,422997,423478,423478.0,482.2,66.8,423959,1762.489,0.000,0.000
+ref,flash,240,240.0,enc,16,16,200,554785,554785,554785.0,0.0,0.0,554785,2311.606,34674.062,0.007
+ref,flash,240,240.0,enc,64,16,200,561151,561151,561151.0,0.0,0.0,561151,2338.131,8767.984,0.027
+ref,flash,240,240.0,enc,256,16,200,586639,586639,586639.0,0.0,0.0,586639,2444.331,2291.559,0.105
+ref,flash,240,240.0,enc,1024,16,200,688591,688591,688591.6,1.2,0.2,688594,2869.131,672.452,0.357
+ref,flash,240,240.0,dec,0,16,200,420223,420699,420699.0,477.2,66.1,421175,1750.930,0.000,0.000
+ref,flash,240,240.0,dec,16,16,200,549163,549639,549639.0,477.2,66.1,550115,2288.181,34322.688,0.007
+ref,flash,240,240.0,dec,64,16,200,555175,555651,555651.0,477.2,66.1,556127,2313.231,8674.609,0.028
+ref,flash,240,240.0,dec,256,16,200,579247,579723,579723.2,477.3,66.2,580202,2413.531,2262.684,0.106
+ref,flash,240,240.0,dec,1024,16,200,675535,676012,676011.9,477.5,66.2,676490,2814.731,659.702,0.364
+<<<FRIO
+
+>>>FASES
+impl,memoria_codigo,cpu_mhz_config,cpu_mhz_medido,op,msg_bytes,ad_bytes,n,min_cycles,median_cycles,mean_cycles,std_cycles,ci95_cycles,max_cycles,us_per_op,cycles_per_byte,MB_per_s
+ref,flash,240,240.0,chamada,0,0,200,29,29,33.7,66.9,9.3,975,0.121,0.000,0.000
+ref,flash,240,240.0,p12,0,0,200,1932,1932,1932.1,0.8,0.1,1941,8.050,0.000,0.000
+ref,flash,240,240.0,p8,0,0,200,1327,1327,1327.1,0.9,0.1,1336,5.529,0.000,0.000
+ref,flash,240,240.0,enc,0,0,200,4792,4792,4801.5,134.2,18.6,6690,19.967,0.000,0.000
+ref,flash,240,240.0,enc,16,0,200,6942,6942,6942.0,0.1,0.0,6943,28.925,433.875,0.553
+ref,flash,240,240.0,enc,32,0,200,9066,9066,9089.8,335.9,46.5,13816,37.775,283.312,0.847
+ref,flash,240,240.0,enc,48,0,200,11190,11190,11213.8,335.9,46.5,15940,46.625,233.125,1.029
+ref,flash,240,240.0,enc,64,0,200,13314,13314,13337.8,335.9,46.5,18064,55.475,208.031,1.154
+ref,flash,240,240.0,enc,0,16,200,8089,8089,8098.5,134.2,18.6,9987,33.704,0.000,0.000
+ref,flash,240,240.0,enc,16,16,200,10239,10239,10248.5,134.2,18.6,12137,42.663,639.938,0.375
+ref,flash,240,240.0,enc,32,16,200,12363,12363,12372.5,134.2,18.6,14261,51.513,386.344,0.621
+ref,flash,240,240.0,enc,48,16,200,14487,14487,14496.5,134.2,18.6,16385,60.363,301.812,0.795
+ref,flash,240,240.0,enc,64,16,200,16611,16611,16620.5,134.2,18.6,18509,69.213,259.547,0.925
+ref,flash,240,240.0,enc,0,32,200,10011,10011,10020.5,134.2,18.6,11909,41.713,0.000,0.000
+ref,flash,240,240.0,enc,16,32,200,12161,12161,12170.6,134.2,18.6,14059,50.671,760.062,0.316
+ref,flash,240,240.0,enc,32,32,200,14285,14285,14294.5,134.2,18.6,16183,59.521,446.406,0.538
+ref,flash,240,240.0,enc,48,32,200,16409,16409,16418.5,134.2,18.6,18307,68.371,341.854,0.702
+ref,flash,240,240.0,enc,64,32,200,18533,18533,18542.6,134.2,18.6,20431,77.221,289.578,0.829
+ref,flash,240,240.0,enc,0,48,200,11933,11933,11942.5,134.2,18.6,13831,49.721,0.000,0.000
+ref,flash,240,240.0,enc,16,48,200,14083,14083,14092.5,134.2,18.6,15981,58.679,880.188,0.273
+ref,flash,240,240.0,enc,32,48,200,16207,16207,16216.5,134.2,18.6,18105,67.529,506.469,0.474
+ref,flash,240,240.0,enc,48,48,200,18331,18331,18340.5,134.2,18.6,20229,76.379,381.896,0.628
+ref,flash,240,240.0,enc,64,48,200,20455,20455,20464.6,134.2,18.6,22353,85.229,319.609,0.751
+ref,flash,240,240.0,enc,0,64,200,13855,13855,13864.5,134.2,18.6,15753,57.729,0.000,0.000
+ref,flash,240,240.0,enc,16,64,200,16005,16005,16014.5,134.2,18.6,17903,66.688,1000.312,0.240
+ref,flash,240,240.0,enc,32,64,200,18129,18129,18138.5,134.2,18.6,20027,75.538,566.531,0.424
+ref,flash,240,240.0,enc,48,64,200,20253,20253,20262.5,134.2,18.6,22151,84.388,421.938,0.569
+ref,flash,240,240.0,enc,64,64,200,22377,22377,22386.5,134.2,18.6,24275,93.238,349.641,0.686
+ref,flash,240,240.0,dec,0,0,200,4947,4947,4956.5,134.1,18.6,6843,20.613,0.000,0.000
+ref,flash,240,240.0,dec,16,0,200,6997,6997,7006.5,134.0,18.6,8892,29.154,437.312,0.549
+ref,flash,240,240.0,dec,32,0,200,9002,9002,9011.5,133.9,18.6,10896,37.508,281.312,0.853
+ref,flash,240,240.0,dec,48,0,200,11008,11008,11017.6,134.0,18.6,12903,45.867,229.333,1.047
+ref,flash,240,240.0,dec,64,0,200,13014,13014,13023.5,134.1,18.6,14910,54.225,203.344,1.180
+ref,flash,240,240.0,dec,0,16,200,8083,8083,8083.0,0.1,0.0,8084,33.679,0.000,0.000
+ref,flash,240,240.0,dec,16,16,200,10133,10133,10142.5,133.9,18.6,12027,42.221,633.312,0.379
+ref,flash,240,240.0,dec,32,16,200,12138,12138,12147.5,134.1,18.6,14034,50.575,379.312,0.633
+ref,flash,240,240.0,dec,48,16,200,14144,14144,14153.5,133.9,18.6,16038,58.933,294.667,0.814
+ref,flash,240,240.0,dec,64,16,200,16150,16150,16159.5,134.0,18.6,18045,67.292,252.344,0.951
+ref,flash,240,240.0,dec,0,32,200,9836,9836,9850.2,149.3,20.7,11728,40.983,0.000,0.000
+ref,flash,240,240.0,dec,16,32,200,11886,11886,11895.5,134.1,18.6,13782,49.525,742.875,0.323
+ref,flash,240,240.0,dec,32,32,200,13891,13891,13900.5,134.0,18.6,15786,57.879,434.094,0.553
+ref,flash,240,240.0,dec,48,32,200,15897,15897,15906.5,134.1,18.6,17793,66.238,331.188,0.725
+ref,flash,240,240.0,dec,64,32,200,17903,17903,17912.5,133.9,18.6,19797,74.596,279.734,0.858
+ref,flash,240,240.0,dec,0,48,200,11589,11589,11603.2,149.2,20.7,13480,48.288,0.000,0.000
+ref,flash,240,240.0,dec,16,48,200,13639,13639,13648.6,134.0,18.6,15534,56.829,852.438,0.282
+ref,flash,240,240.0,dec,32,48,200,15644,15644,15653.5,133.9,18.6,17538,65.183,488.875,0.491
+ref,flash,240,240.0,dec,48,48,200,17650,17650,17659.5,134.0,18.6,19545,73.542,367.708,0.653
+ref,flash,240,240.0,dec,64,48,200,19656,19656,19665.7,134.1,18.6,21552,81.900,307.125,0.781
+ref,flash,240,240.0,dec,0,64,200,13342,13342,13356.3,149.4,20.7,15235,55.592,0.000,0.000
+ref,flash,240,240.0,dec,16,64,200,15392,15392,15401.5,133.9,18.6,17286,64.133,962.000,0.249
+ref,flash,240,240.0,dec,32,64,200,17397,17397,17406.5,134.1,18.6,19293,72.488,543.656,0.441
+ref,flash,240,240.0,dec,48,64,200,19403,19403,19412.5,133.9,18.6,21297,80.846,404.229,0.594
+ref,flash,240,240.0,dec,64,64,200,21409,21409,21418.5,134.0,18.6,23304,89.204,334.516,0.717
+<<<FASES
+
+vaz: n=100000 semente=0x2545f491 limiar=|t|>4.5 msg=16 ad=16
+
+>>>VAZ
+impl,memoria_codigo,cpu_mhz_config,teste,op,msg_bytes,ad_bytes,n_fixo,n_aleat,media_fixo,media_aleat,dp_fixo,dp_aleat,min_fixo,max_fixo,min_aleat,max_aleat,t,delta_min_ciclos,resultado
+ref,flash,240,chave,enc,16,16,49980,50020,33074.282,38784.306,114.061,137.281,33072,38775,38781,44484,-7153.919,3.5918,vazamento_detectado
+ref,flash,240,nonce,enc,16,16,50254,49746,33080.724,38789.923,124.602,130.980,33078,38781,38787,47346,-7060.731,3.6386,vazamento_detectado
+ref,flash,240,dados_assoc,enc,16,16,50020,49980,33080.850,40697.796,127.467,128.161,33078,38781,40695,49254,-9422.579,3.6377,vazamento_detectado
+ref,flash,240,texto,enc,16,16,49748,50252,33080.866,44534.667,127.815,125.259,33078,38781,44532,53091,-14310.425,3.6017,vazamento_detectado
+E (234117) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (234117) task_wdt:  - IDLE1 (CPU 1)
+E (234117) task_wdt: Tasks currently running:
+E (234117) task_wdt: CPU 0: IDLE0
+E (234117) task_wdt: CPU 1: ascon_bench
+E (234117) task_wdt: Print CPU 1 backtrace
+
+
+Backtrace: 0x4008166A:0x3FFB1770 0x40082B65:0x3FFB1790 0x400E10EB:0x3FFB9D90 0x400D24A7:0x3FFB9DE0 0x400D69A1:0x3FFB9EA0 0x400D773C:0x3FFB9F70
+
+ref,flash,240,chave_dec,dec,16,16,49781,50219,124621.373,125569.456,62.497,63.798,124620,127467,125568,128415,-2373.846,1.7972,vazamento_detectado
+ref,flash,240,cifrado,dec,16,16,50251,49749,123664.662,124612.145,68.505,57.073,123663,126510,124611,127458,-2377.169,1.7936,vazamento_detectado
