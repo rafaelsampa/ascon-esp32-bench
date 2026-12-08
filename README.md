@@ -2,6 +2,30 @@
 
 Firmware, scripts e dados brutos do trabalho *Architecture-Aware Benchmarking de Criptografia Leve: Avaliação do ASCON em Microcontroladores ESP32 para IoMT* (Rafael Sampaio e Silva, Unicap, 2026).
 
+## Uso rápido
+
+1. Sem placa, a partir dos dados já incluídos no repositório: gera as duas figuras do trabalho e imprime os valores usados nelas. Basta um Python 3 com `matplotlib`.
+
+   ```
+   python tools/figuras_tcc.py
+   ```
+
+2. Com a placa conectada por USB: grava um ambiente e mostra a saída serial.
+
+   ```
+   pio run -e ref -t upload -t monitor
+   ```
+
+3. Rodada completa: grava os ambientes `base` e `clock`, captura a serial e salva os CSVs em `resultados/minha_rodada`. Use o Python do PlatformIO (caminho em [Requisitos](#requisitos)); `<porta>` é a porta serial da placa, como `COM6` no Windows ou `/dev/ttyUSB0` no Linux.
+
+   ```
+   python tools/rodar_todos.py --porta <porta> --saida minha_rodada
+   ```
+
+As demais opções estão em [Como reproduzir](#como-reproduzir).
+
+## O que o firmware mede
+
 O firmware mede o custo do Ascon-AEAD128 (NIST SP 800-232) no ESP32, em ciclos de *clock*, variando:
 
 - a memória de onde o código executa (*flash*, por meio do *cache*, ou IRAM);
