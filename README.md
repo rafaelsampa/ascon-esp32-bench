@@ -71,6 +71,14 @@ python tools/ascon.py graficos --rodada rodada4
 
 No Windows, `ascon.cmd <comando>` chama o mesmo script com o Python do PlatformIO.
 
+As duas figuras do texto do trabalho (ciclos por *byte* e memória de execução e *cache*) são geradas a partir da rodada 4:
+
+```
+python tools/figuras_tcc.py
+```
+
+Os arquivos ficam em `resultados/rodada4/figuras_tcc/`.
+
 Ao mudar `sdkconfig.defaults`, apague o `sdkconfig.<ambiente>` correspondente: o PlatformIO gera esse arquivo na primeira compilação e, depois, ele passa a valer.
 
 ## Ambientes
@@ -133,3 +141,7 @@ Os números de ciclos de código executado da *flash* só se comparam dentro da 
 ## Código do ASCON
 
 A pasta `ascon/` contém as implementações `ref`, `opt32`, `opt64` e `esp32` do Ascon-AEAD128 copiadas sem alteração do repositório oficial [ascon-c](https://github.com/ascon/ascon-c), *commit* `446347f` (28/01/2026), distribuído sob a licença CC0 1.0. O arquivo `crypto_aead.h` de `ref`, `opt32` e `opt64` vem de `tests/crypto_aead.h` do mesmo *commit*. Os arquivos `src/impl_*.c` apenas incluem esse código e, nas variantes `_iram`, declaram as mesmas funções com `IRAM_ATTR`.
+
+## Licença
+
+O código deste repositório, exceto a pasta `ascon/`, é distribuído sob a licença MIT (arquivo `LICENSE`). A pasta `ascon/` mantém a licença CC0 1.0 do ascon-c.
